@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FoodFiesta – Local Cuisine & Restaurant Discovery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Internal CSS for direct submission -->
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f9f9f9;
+        }
+
+        header {
+            background-color: #ff7043;
+            color: #ffffff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .search-box {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 80%;
+            max-width: 400px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        .food-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .card {
+            background-color: #ffffff;
+            width: 220px;
+            border: 1px solid #dddddd;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 10px;
+        }
+
+        .card-content h3 {
+            margin: 5px 0;
+            font-size: 18px;
+        }
+
+        .card-content p {
+            font-size: 14px;
+            color: #555555;
+        }
+
+        footer {
+            background-color: #333333;
+            color: #ffffff;
+            text-align: center;
+            padding: 10px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            .search-box input {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>FoodFiesta</h1>
+    <p>Discover Local Cuisines & Restaurants</p>
+</header>
+
+<div class="container">
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search dishes or restaurants">
+    </div>
+
+    <div class="food-list" id="foodList">
+        <div class="card">
+            <img src="https://via.placeholder.com/300x200" alt="Biryani">
+            <div class="card-content">
+                <h3>Biryani</h3>
+                <p>Traditional Indian rice dish with spices.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/300x200" alt="Dosa">
+            <div class="card-content">
+                <h3>Dosa</h3>
+                <p>South Indian crispy fermented pancake.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/300x200" alt="Paneer Butter Masala">
+            <div class="card-content">
+                <h3>Paneer Butter Masala</h3>
+                <p>Rich creamy curry made with paneer.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 FoodFiesta | Front-End Web Development Project</p>
+</footer>
+
+<!-- Internal JavaScript -->
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const cards = document.querySelectorAll(".card");
+
+    searchInput.addEventListener("keyup", function () {
+        const value = searchInput.value.toLowerCase();
+
+        cards.forEach(card => {
+            const text = card.textContent.toLowerCase();
+            if (text.includes(value)) {
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
